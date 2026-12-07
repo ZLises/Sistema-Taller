@@ -1,6 +1,8 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -18,6 +20,7 @@ import dao.EmpresaDao;
 import dao.RecordatorioDao;
 import model.Empresa;
 import model.Recordatorio;
+import view.dialog.RecordatoriosEditDialog;
 
 public class RecordatoriosView extends JFrame{
 	
@@ -78,7 +81,11 @@ public class RecordatoriosView extends JFrame{
 		tabla_recordatorios.getColumnModel().getColumn(0).setWidth(0);
 	}
 
-	private void cargarRecordatorios(List<Recordatorio> lista_recordatorio) {
+	public void limpiarComboBox() {
+		cb_tiempo.setSelectedItem("Todos");
+		cb_empresas.setSelectedItem("Ninguna");
+	}
+	public void cargarRecordatorios(List<Recordatorio> lista_recordatorio) {
 		limpiarTabla();
 
 		for(Recordatorio recordatorio : lista_recordatorio) {
@@ -98,6 +105,24 @@ public class RecordatoriosView extends JFrame{
 			new MenuPrincipal();
 			this.dispose();
 		});
+		tabla_recordatorios.addMouseListener(new MouseAdapter() {
+			
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				
+				if(e.getClickCount() == 2) {
+					int fila = tabla_recordatorios.getSelectedRow();
+					
+					int idRecordatorio = (int) tabla_recordatorios.getValueAt( fila, 0 );
+					Recordatorio recordatorio = recordao.obtenerPorId(idRecordatorio);
+					
+					new RecordatoriosEditDialog(obtenerView(), recordatorio);
+				}
+			}
+		});
+	}
+	private RecordatoriosView obtenerView() {
+		return this;
 	}
 
 	private void buscarRecordatorios() {
@@ -129,7 +154,7 @@ public class RecordatoriosView extends JFrame{
 	        break;
 
 	    case "Dentro de 1 mes":
-	        cargarRecordatorios(recordao.obtenerTodosDentroDeFecha(LocalDate.now(),LocalDate.now().plusDays(30),empresaSeleccionada));
+	        cargarRecordatorios(recordao.obtenerTodosDentroDeFecha(LocalDate.now(),LocalDate.now().plusDays(31),empresaSeleccionada));
 	       
 	        break;
 
@@ -146,7 +171,6 @@ public class RecordatoriosView extends JFrame{
 	}
 
 	private void iniciarComponentes() {
-		// TODO Auto-generated method stub
 		this.setLayout(new BorderLayout());
 		
 		panel_busqueda.add(cb_empresas);

@@ -23,11 +23,12 @@ import dao.VehiculoDao;
 import model.Recordatorio;
 import model.Vehiculo;
 import util.Mensajes;
+import view.RecordatoriosView;
 import view.VehiculosView;
 
 public class RecordatorioDialog extends JDialog{
 	
-private Vehiculo vehiculo;
+	private Vehiculo vehiculo;
 
 	private VehiculosView parent = null;
 	private RecordatorioDao rdao = new RecordatorioDao();
