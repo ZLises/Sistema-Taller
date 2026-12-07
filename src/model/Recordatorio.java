@@ -10,11 +10,19 @@ public class Recordatorio {
   private LocalDate fechaRecordar;
   private String descripcion;
   private String patente;
+  private String nombreEmpresa;
   
   
   public Recordatorio() {}
-
   
+  public String getNombreEmpresa() {
+	return nombreEmpresa;
+  }
+
+  public void setNombreEmpresa(String nombreEmpresa) {
+	this.nombreEmpresa = nombreEmpresa;
+  }
+
   public String getPatente() {
 	return patente;
 }

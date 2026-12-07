@@ -72,7 +72,8 @@ public class MenuPrincipal extends JFrame{
 	    });
 
 	    boton_recordatorios.addActionListener(e -> {
-	        System.out.println("RECORDATORIOS");
+	    	new RecordatoriosView();
+	        this.dispose();
 	    });
 
 	}
