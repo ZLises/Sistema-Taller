@@ -54,7 +54,7 @@ public class MenuPrincipal extends JFrame{
 
 		for(Recordatorio recordatorio : listaRecordatorio) {
 			
-			modeloLista.addElement( recordatorio.getPatente() + "--" + recordatorio.getDescripcion());
+			modeloLista.addElement("[" + recordatorio.getPatente() + "]" + " :  " + recordatorio.getDescripcion());
 		}
 	}
 	

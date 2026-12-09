@@ -75,6 +75,26 @@ public class VehiculosView extends JFrame{
 		iniciar();
 	}
 	
+	public VehiculosView(Vehiculo vehiculo) {
+		
+		this.vehiculo_seleccionado = vehiculo;
+		
+		iniciarTablas();
+		iniciarPanel();
+		iniciarEventos();
+		
+		tf_buscar.setText(vehiculo.getPatente());
+		etiqueta_datos.setText("PATENTE: " + vehiculo.getPatente()
+		+ " COLOR: " + vehiculo.getColor()
+		+ " EMPRESA: " + vehiculo.getNombreEmpresa()
+		+ " MARCA: " + vehiculo.getMarca()
+		+ " MODELO: " + vehiculo.getModelo());
+		cargarTablaReparacion(vehiculo);
+		cargarTablaRecordatorios(vehiculo);
+		
+		iniciar();
+	}
+	
 	public void cargarTablaReparacion(Vehiculo vehiculo) {
 		if(vehiculo == null) return;
 		modelo_reparaciones.setRowCount(0);
@@ -163,6 +183,10 @@ public class VehiculosView extends JFrame{
 			new MenuPrincipal();
 			this.dispose();
 		});
+		boton_ver_todos.addActionListener(e -> {
+			new VerTodosVehiculosView();
+			this.dispose();
+		});
 		
 		tabla_reparaciones.addMouseListener(new MouseAdapter() {
 
@@ -178,7 +202,6 @@ public class VehiculosView extends JFrame{
 
 		        	Reparacion reparacion = rdao.obtenerPorId(idReparacion);
 
-		        	//new ReparacionDialog(obtenerView(), reparacion);
 		        	new ReparacionDialog(obtenerView(), reparacion);
 		        }
 		    }

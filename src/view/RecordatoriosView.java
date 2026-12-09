@@ -61,7 +61,7 @@ public class RecordatoriosView extends JFrame{
 		
 		
 		Empresa empresa_nula = new Empresa();
-		empresa_nula.setNombre("Ninguna");
+		empresa_nula.setNombre("Todos");
 		cb_empresas.addItem(empresa_nula);
 
 		for(Empresa empresa : edao.obtenerTodas()) {
@@ -83,7 +83,7 @@ public class RecordatoriosView extends JFrame{
 
 	public void limpiarComboBox() {
 		cb_tiempo.setSelectedItem("Todos");
-		cb_empresas.setSelectedItem("Ninguna");
+		cb_empresas.setSelectedItem("Todos");
 	}
 	public void cargarRecordatorios(List<Recordatorio> lista_recordatorio) {
 		limpiarTabla();
@@ -129,7 +129,7 @@ public class RecordatoriosView extends JFrame{
 		String opcion = (String) cb_tiempo.getSelectedItem();
 
 		Empresa empresaSeleccionada = (Empresa)cb_empresas.getSelectedItem();
-		if(empresaSeleccionada.getNombre() == "Ninguna") {
+		if(empresaSeleccionada.getNombre() == "Todos") {
 			empresaSeleccionada = null;
 		}
 		

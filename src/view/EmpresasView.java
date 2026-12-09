@@ -3,6 +3,8 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.List;
 
 import javax.swing.DefaultListModel;
@@ -18,8 +20,10 @@ import constantes.Estados;
 import constantes.Largos;
 import dao.EmpresaDao;
 import model.Empresa;
+import model.Reparacion;
 import view.dialog.EditarEmpresaDialog;
 import view.dialog.EmpresaDialog;
+import view.dialog.ReparacionDialog;
 
 public class EmpresasView extends JFrame{
 
@@ -32,6 +36,7 @@ public class EmpresasView extends JFrame{
 	private DefaultTableModel modeloLista = new DefaultTableModel(0,0);
 	private JTable tabla = new JTable(modeloLista);
 	private JScrollPane scroll = new JScrollPane(tabla);
+	
 	private JPanel panel_table = new JPanel();
 	
 	private JPanel panel_botones = new JPanel();
@@ -46,30 +51,18 @@ public class EmpresasView extends JFrame{
 		iniciar();
 	}
 	private void iniciarTabla() {
+		modeloLista.addColumn("ID");
 		modeloLista.addColumn("NOMBRE");
 		modeloLista.addColumn("ESTADO");
-		modeloLista.addColumn("ID");
 		
+		tabla.getColumnModel().getColumn(0).setMinWidth(0);
+		tabla.getColumnModel().getColumn(0).setMaxWidth(0);
+		tabla.getColumnModel().getColumn(0).setWidth(0);
 	}
 	private void iniciarEventos() {
-		// TODO Auto-generated method stub
 		boton_nueva_empresa.addActionListener(e -> {
 		        new EmpresaDialog(this);
 		});
-		
-		boton_editar_empresa.addActionListener(e -> {
-			int filaSeleccionada = tabla.getSelectedRow();
-			if(filaSeleccionada == -1) {
-				return;
-			}
-			
-			int idEmpresa = (int) tabla.getValueAt(filaSeleccionada, 2);
-			Empresa empresa = edao.obtenerPorId(idEmpresa);
-
-			new EditarEmpresaDialog(this, empresa);
-			
-		});
-		
 		
 		boton_ver_vehi.addActionListener(e -> {
 			System.out.println("VER VEHI");
@@ -79,6 +72,30 @@ public class EmpresasView extends JFrame{
 			new MenuPrincipal();
 			this.dispose();
 		});
+		
+		tabla.addMouseListener(new MouseAdapter() {
+
+		    @Override
+		    public void mouseClicked(MouseEvent e) {
+
+		        if(e.getClickCount() == 2) {
+
+		        	
+		        	int fila = tabla.getSelectedRow();
+
+		        	int idEmpresa = (int) tabla.getValueAt( fila, 0 );
+
+		        	Empresa empresa = edao.obtenerPorId(idEmpresa);
+
+		        	new EditarEmpresaDialog(obtenerView(), empresa);
+		        }
+		    }
+
+		});
+	}
+	
+	private EmpresasView obtenerView() {
+		return this;
 	}
 	public void cargarEmpresas() {
 		List<Empresa> lista_empresas = edao.obtenerTodas();
@@ -86,7 +103,7 @@ public class EmpresasView extends JFrame{
 		modeloLista.setRowCount(0);
 		
 		for(Empresa empresa : lista_empresas) {
-			modeloLista.addRow(new Object[] {empresa.getNombre(),Estados.getEstado(empresa.getIdEstado()), empresa.getIdEmpresa()});
+			modeloLista.addRow(new Object[] {empresa.getIdEmpresa(),empresa.getNombre(),Estados.getEstado(empresa.getIdEstado())});
 		}
 	}
 	private void iniciarPanel() {
@@ -98,9 +115,7 @@ public class EmpresasView extends JFrame{
 		scroll.setPreferredSize(new Dimension(300,100));
 		panel_table.add(scroll,BorderLayout.CENTER);
 		panel_botones.setLayout(new GridLayout(3, 1, 10, 10));
-		panel_botones.add(boton_editar_empresa);
 		panel_botones.add(boton_nueva_empresa);
-		panel_botones.add(boton_ver_vehi);
 		panel_botones.add(boton_volver);
 		
 		this.add(panel_table, BorderLayout.NORTH);

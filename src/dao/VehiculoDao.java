@@ -19,6 +19,7 @@ public class VehiculoDao {
 	private static final String ALTA = "Update Vehiculo set idEstado = ? where idVehiculo == ?";
 	private static final String BUSCAR_PATENTE = "Select * from Vehiculo v inner join Empresa e on v.idEmpresa == e.idEmpresa where v.patente == ?";
 	private static final String BUSCAR_POR_EMPRESA = "Select * from Vehiculo v inner join Empresa e on v.idEmpresa == e.idEmpresa where v.idEmpresa == ? and v.idEstado == 1";
+	private static final String BUSCAR_ID = "Select * from Vehiculo v inner join Empresa e on v.idEmpresa == e.idEmpresa where v.idVehiculo == ?";
 	
 	public List<Vehiculo> buscarPorEmpresa(int idEmpresa) {
 		
@@ -115,10 +116,6 @@ public class VehiculoDao {
 	        	e.printStackTrace();
 	    }
 	}
-	/*
-	 * private static final String ACTUALIZAR = "UPDATE Vehiculo SET patente = ?, color = ?, 
-	 * modelo = ?, marca = ?, idEmpresa = ?, idEstado = ? WHERE idVehiculo = ?";
-	 * */
 	public boolean actualizar(Vehiculo vehiculo) {
 		 try (
 			  Connection conn = Conexion.conectar();
@@ -203,5 +200,37 @@ public class VehiculoDao {
 		    }
 		}
 		return true;
+	}
+
+	public Vehiculo buscarPorId(int idVehiculo) {
+		try(
+				Connection conn = Conexion.conectar();
+				PreparedStatement ps = conn.prepareStatement(BUSCAR_ID);
+		   ){
+				
+			    ps.setInt(1, idVehiculo);
+			    
+				ResultSet rs = ps.executeQuery();
+				
+				if(rs.next()) {
+					Vehiculo vehiculo = new Vehiculo();
+					
+					vehiculo.setPatente(rs.getString("patente"));
+					vehiculo.setColor(rs.getString("color"));
+					vehiculo.setModelo(rs.getString("modelo"));
+					vehiculo.setMarca(rs.getString("marca"));
+					vehiculo.setIdEstado(rs.getInt("idEstado"));
+					vehiculo.setIdEmpresa(rs.getInt("idEmpresa"));
+					vehiculo.setIdVehiculo(rs.getInt("idVehiculo"));
+					vehiculo.setNombreEmpresa(rs.getString("nombre"));
+					
+					return vehiculo;
+				}
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		
+		return null;
 	}
 }
