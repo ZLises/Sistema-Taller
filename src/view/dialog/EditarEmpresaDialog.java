@@ -2,16 +2,19 @@ package view.dialog;
 
 import java.awt.GridLayout;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import constantes.Estados;
 import constantes.Largos;
 import dao.EmpresaDao;
 import model.Empresa;
+import util.Estilos;
 import util.Mensajes;
 import view.EmpresasView;
 
@@ -22,12 +25,13 @@ public class EditarEmpresaDialog extends JDialog{
     private JButton boton_cancelar = new JButton("Cancelar");
     private JButton boton_baja = new JButton("Eliminar");
     private JLabel etq_nombre = new JLabel("Nombre: ");
-    private JLabel etq_mensaje = new JLabel("Editar Nombre");
 
     private EmpresaDao edao = new EmpresaDao();
     
     private EmpresasView parent;
     private Empresa empresa;
+    
+    private JPanel panel = new JPanel();
 
 	public EditarEmpresaDialog(EmpresasView parent, Empresa empresa) {
 		super(parent, true);
@@ -35,9 +39,15 @@ public class EditarEmpresaDialog extends JDialog{
         this.empresa = empresa;
         
         iniciarComponentes();
+        iniciarEstilos();
         iniciarEventos();
-        setTitle("Editar Empresa");
-        setSize(300,150);
+        iniciar();
+	}
+	
+	private void iniciar() {
+		setTitle("Editar Empresa");
+        setSize(Largos.WIDHT_DIALOG_2,Largos.HEIGHT_DIALOG_2);
+        setResizable(false);
         setLocationRelativeTo(parent);
         setVisible(true);
 	}
@@ -86,13 +96,33 @@ public class EditarEmpresaDialog extends JDialog{
 	}
 	
 	private void iniciarComponentes() {
-		this.setLayout(new GridLayout(3, 1, 10, 10));
-		this.add(etq_mensaje);
-		this.add(etq_nombre);
+		
+		panel.setLayout(new GridLayout(3, 2, 10, 10));
+		panel.add(etq_nombre);
 		tf_nombre.setText(empresa.getNombre());
-		this.add(tf_nombre);
-		this.add(boton_cancelar);
-		this.add(boton_guardar);
-		this.add(boton_baja);
+		panel.add(tf_nombre);
+		panel.add(boton_guardar);
+		panel.add(boton_baja);
+		
+		panel.add(boton_cancelar);
+		
+		this.add(panel);
+	}
+	private void iniciarEstilos() {
+		panel.setBackground(Estilos.GRIS);
+		Estilos.aplicarLetra(etq_nombre);
+		Estilos.aplicarBoton(boton_baja);
+		Estilos.aplicarBoton(boton_guardar);
+		Estilos.aplicarBoton(boton_cancelar);
+		Estilos.aplicarTextField(tf_nombre);
+		
+		panel.setBorder(
+			    BorderFactory.createEmptyBorder(
+			        25, // arriba
+			        20, // izquierda
+			        20, // abajo
+			        20  // derecha
+			    )
+			);
 	}
 }

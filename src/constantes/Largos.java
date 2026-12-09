@@ -14,4 +14,7 @@ public class Largos {
 	public static final int HEIGHT = 620;
 	public static final int WIDHT_DIALOG = 800;
 	public static final int HEIGHT_DIALOG = 500;
+	
+	public static final int WIDHT_DIALOG_2 = 400;
+	public static final int HEIGHT_DIALOG_2 = 250;
 }

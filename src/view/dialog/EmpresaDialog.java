@@ -2,25 +2,28 @@ package view.dialog;
 
 import java.awt.GridLayout;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import constantes.Estados;
 import constantes.Largos;
 import dao.EmpresaDao;
 import model.Empresa;
+import util.Estilos;
 import util.Mensajes;
 import view.EmpresasView;
 
 public class EmpresaDialog extends JDialog{
 	
 	private JTextField tf_nombre =  new JTextField();
-    private JButton boton_guardar = new JButton("Guardar");
-    private JButton boton_cancelar = new JButton("Cancelar");
+    private JButton boton_guardar = new JButton("GUARDAR");
+    private JButton boton_cancelar = new JButton("CANCELAR");
     private JLabel etq_nombre = new JLabel("Nombre: ");
     private JLabel etq_mensaje = new JLabel("Ingrese un nombre");
 
@@ -28,18 +31,25 @@ public class EmpresaDialog extends JDialog{
     
     private EmpresasView parent;
     
+    private JPanel panel = new JPanel();
+    
     public EmpresaDialog(EmpresasView parent) {
 
         super(parent, true);
         this.parent = parent;
         
         iniciarComponentes();
+        iniciarEstilos();
         iniciarEventos();
-        setTitle("Nueva Empresa");
-        setSize(300,150);
+        iniciar();
+    }
+    private void iniciar() {
+		setTitle("Nueva Empresa");
+        setSize(Largos.WIDHT_DIALOG_2,Largos.HEIGHT_DIALOG_2);
+        setResizable(false);
         setLocationRelativeTo(parent);
         setVisible(true);
-    }
+	}
     private void guardarEmpresa() {
     	
     	if(tf_nombre.getText().length() > Largos.LARGO_NOMBRE) {
@@ -75,12 +85,34 @@ public class EmpresaDialog extends JDialog{
     }
 
 	private void iniciarComponentes() {
-		this.setLayout(new GridLayout(3, 1, 10, 10));
-		this.add(etq_mensaje);
-		this.add(etq_nombre);
-		this.add(tf_nombre);
-		this.add(boton_cancelar);
-		this.add(boton_guardar);
+		panel.setLayout(new GridLayout(3, 2, 10, 10));
+		panel.add(etq_mensaje);
+		panel.add(new JLabel());
+		panel.add(etq_nombre);
+		panel.add(tf_nombre);
+		panel.add(boton_guardar);
+		panel.add(boton_cancelar);
+		
+		
+		
+		this.add(panel);
+	}
+	
+	private void iniciarEstilos() {
+		panel.setBackground(Estilos.GRIS);
+		Estilos.aplicarLetra(etq_mensaje);
+		Estilos.aplicarLetra(etq_nombre);
+		Estilos.aplicarBoton(boton_cancelar);
+		Estilos.aplicarBoton(boton_guardar);
+		Estilos.aplicarTextField(tf_nombre);
+		panel.setBorder(
+			    BorderFactory.createEmptyBorder(
+			        15, // arriba
+			        20, // izquierda
+			        20, // abajo
+			        20  // derecha
+			    )
+			);
 	}
     
 }
