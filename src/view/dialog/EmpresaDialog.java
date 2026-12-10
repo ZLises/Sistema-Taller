@@ -17,6 +17,7 @@ import dao.EmpresaDao;
 import model.Empresa;
 import util.Estilos;
 import util.Mensajes;
+import util.Recursos;
 import view.EmpresasView;
 
 public class EmpresaDialog extends JDialog{

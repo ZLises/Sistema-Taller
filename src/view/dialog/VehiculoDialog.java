@@ -1,10 +1,12 @@
 package view.dialog;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -19,6 +21,7 @@ import dao.EmpresaDao;
 import dao.VehiculoDao;
 import model.Empresa;
 import model.Vehiculo;
+import util.Estilos;
 import util.Mensajes;
 import view.VehiculosView;
 
@@ -33,9 +36,9 @@ public class VehiculoDialog extends JDialog{
 	private VehiculoDao vdao = new VehiculoDao();
 	//etiquetas
 	private JLabel et_patente = new JLabel("Patente: ");
-	private JLabel et_color = new JLabel("Color: ");
-	private JLabel et_marca = new JLabel("Marca: ");
-	private JLabel et_modelo = new JLabel("Modelo: ");
+	private JLabel et_color = new JLabel("Color:   ");
+	private JLabel et_marca = new JLabel("Marca:   ");
+	private JLabel et_modelo = new JLabel("Modelo:  ");
 	private JLabel et_empresa = new JLabel("Empresa: ");
 
 	//Textfields
@@ -51,7 +54,13 @@ public class VehiculoDialog extends JDialog{
 
 	//paneles
 	private JPanel panel_formulario = new JPanel();
-	private JPanel panel_botones = new JPanel();
+	private JPanel panel_botones = new JPanel(new FlowLayout(FlowLayout.CENTER,10,0));
+	
+	private JPanel panel_patente = new JPanel(new FlowLayout(FlowLayout.LEFT,10,0));
+	private JPanel panel_marca = new JPanel(new FlowLayout(FlowLayout.LEFT,10,0));
+	private JPanel panel_modelo = new JPanel(new FlowLayout(FlowLayout.LEFT,10,0));
+	private JPanel panel_color = new JPanel(new FlowLayout(FlowLayout.LEFT,10,0));
+	private JPanel panel_empresa = new JPanel(new FlowLayout(FlowLayout.LEFT,10,0));
 	
 	public VehiculoDialog(VehiculosView parent) {
 		
@@ -60,6 +69,7 @@ public class VehiculoDialog extends JDialog{
 		
 		iniciarComponentes();
 		iniciarComboBox();
+		iniciarEstilos();
 		iniciarEventosNuevo();
 		
 		setTitle("Nuevo Vehiculo");
@@ -77,6 +87,7 @@ public class VehiculoDialog extends JDialog{
 		iniciarComponentes();
 		iniciarComboBox();
 		setearComponentes();
+		iniciarEstilos();
 		iniciarEventos();
 		
 		setTitle("Editar Vehiculo");
@@ -211,26 +222,66 @@ public class VehiculoDialog extends JDialog{
 	private void iniciarComponentes() {
 		this.setLayout(new BorderLayout());
 		
-		panel_formulario.setLayout(new GridLayout(5, 2, 5, 5));
-		panel_formulario.add(et_patente);
-		panel_formulario.add(tf_patente);
-
-		panel_formulario.add(et_color);
-		panel_formulario.add(tf_color);
-
-		panel_formulario.add(et_marca);
-		panel_formulario.add(tf_marca);
-
-		panel_formulario.add(et_modelo);
-		panel_formulario.add(tf_modelo);
-
-		panel_formulario.add(et_empresa);
-		panel_formulario.add(cb_empresas);
+		panel_formulario.setLayout(new GridLayout(6, 1, 5, 5));
 		
-		panel_botones.add(bt_guardar);
-		panel_botones.add(bt_cancelar);
+			tf_patente.setColumns(25);
+			panel_patente.add(et_patente);
+			panel_patente.add(tf_patente);
+	
+			tf_marca.setColumns(25);
+			panel_marca.add(et_marca);
+			panel_marca.add(tf_marca);
+	
+			tf_modelo.setColumns(25);
+			panel_modelo.add(et_modelo);
+			panel_modelo.add(tf_modelo);
+			
+			tf_color.setColumns(25);
+			panel_color.add(et_color);
+			panel_color.add(tf_color);
+			
+			panel_empresa.add(et_empresa);
+			panel_empresa.add(cb_empresas);
 		
-		this.add(panel_formulario,BorderLayout.CENTER);
-		this.add(panel_botones,BorderLayout.SOUTH);
+			panel_formulario.add(panel_patente);
+			panel_formulario.add(panel_marca);
+			panel_formulario.add(panel_modelo);
+			panel_formulario.add(panel_color);
+			panel_formulario.add(panel_empresa);
+		
+			panel_botones.add(bt_guardar);
+			panel_botones.add(bt_cancelar);
+			
+			panel_formulario.add(panel_botones);
+		
+		this.add(panel_formulario);
+		//this.add(panel_botones,BorderLayout.SOUTH);
+	}
+	private void iniciarEstilos() {
+		panel_botones.setBackground(Estilos.NEGRO);
+		panel_formulario.setBackground(Estilos.NEGRO);
+		panel_patente.setBackground(Estilos.GRIS);
+		panel_marca.setBackground(Estilos.GRIS);
+		panel_modelo.setBackground(Estilos.GRIS);
+		panel_empresa.setBackground(Estilos.GRIS);
+		panel_color.setBackground(Estilos.GRIS);
+
+		panel_formulario.setBorder(BorderFactory.createEmptyBorder(40,5,5,5));
+		panel_botones.setBorder(BorderFactory.createEmptyBorder(5,5,40,5));
+		
+		Estilos.aplicarComboBox(cb_empresas);
+		Estilos.aplicarLetra(et_patente);
+		Estilos.aplicarLetra(et_marca);
+		Estilos.aplicarLetra(et_modelo);
+		Estilos.aplicarLetra(et_color);
+		Estilos.aplicarLetra(et_empresa);
+		
+		Estilos.aplicarTextField(tf_patente);
+		Estilos.aplicarTextField(tf_marca);
+		Estilos.aplicarTextField(tf_modelo);
+		Estilos.aplicarTextField(tf_color);
+
+		Estilos.aplicarBoton(bt_cancelar);
+		Estilos.aplicarBoton(bt_guardar);
 	}
 }

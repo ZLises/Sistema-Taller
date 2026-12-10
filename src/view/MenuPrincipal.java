@@ -20,9 +20,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 
 import constantes.Largos;
+import constantes.Titulos;
 import dao.RecordatorioDao;
 import model.Recordatorio;
 import util.Estilos;
+import util.Recursos;
 
 public class MenuPrincipal extends JFrame{
 
@@ -45,13 +47,9 @@ public class MenuPrincipal extends JFrame{
 
 	private JScrollPane scroll = new JScrollPane(lista);
 	
-	//------------
 	private RecordatorioDao rdao = new RecordatorioDao();
-	private ImageIcon icono = new ImageIcon( getClass().getResource("/resources/images/iconoo.png"));
-	
-	private ImageIcon logoPrincipal = new ImageIcon(getClass().getResource("/resources/images/principal.png"));
-	private Image imagen = logoPrincipal.getImage().getScaledInstance(150,150,Image.SCALE_SMOOTH);
-	private JLabel lb_logo = new JLabel(new ImageIcon(imagen));
+
+	private JLabel lb_logo = new JLabel();
 	
 	public MenuPrincipal() {
 		cargarRecordatorios();
@@ -94,12 +92,11 @@ public class MenuPrincipal extends JFrame{
 	}
 
 	private void iniciar() {
-		this.setTitle("SISTEMA TALLER");
+		this.setTitle(Titulos.TITULO);
 		this.setSize(Largos.WIDHT,Largos.HEIGHT);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLocationRelativeTo(null);
 		this.setResizable(false);
-		this.setIconImage(icono.getImage());
 		this.setVisible(true);
 	}
 	
@@ -127,6 +124,8 @@ public class MenuPrincipal extends JFrame{
 	    panel_lateral.setLayout(new BorderLayout());
 	    panel_lateral.add(panel_logo,BorderLayout.NORTH);
 	    panel_lateral.add(panel_botones,BorderLayout.CENTER);
+	    
+	    Recursos.aplicarImagen(lb_logo, Recursos.getRutaImagenPrincipal(), 150, 150);
 	    
 	    iniciarEstetica();
 	    
@@ -156,7 +155,7 @@ public class MenuPrincipal extends JFrame{
 		Estilos.aplicarLista(lista);
 		Estilos.aplicarTitulo(titulo);
 		
-		
+		Recursos.aplicarIconoVentana(this, Recursos.getRutaIcono());
 	   
 	}
 }

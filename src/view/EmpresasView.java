@@ -22,10 +22,12 @@ import javax.swing.table.DefaultTableModel;
 
 import constantes.Estados;
 import constantes.Largos;
+import constantes.Titulos;
 import dao.EmpresaDao;
 import model.Empresa;
 import model.Reparacion;
 import util.Estilos;
+import util.Recursos;
 import view.dialog.EditarEmpresaDialog;
 import view.dialog.EmpresaDialog;
 import view.dialog.ReparacionDialog;
@@ -34,7 +36,7 @@ public class EmpresasView extends JFrame{
 
 	private JLabel titulo = new JLabel("EMPRESAS");
 	private JButton boton_nueva_empresa = new JButton("NUEVA EMPRESA");
-	private JButton boton_volver = new JButton("VOLVER");
+	private JButton boton_volver = new JButton("SALIR");
 	
 	private DefaultTableModel modeloLista = new DefaultTableModel(0,0);
 	private JTable tabla = new JTable(modeloLista);
@@ -44,8 +46,6 @@ public class EmpresasView extends JFrame{
 	private JPanel panel_botones = new JPanel();
 	
 	private EmpresaDao edao = new EmpresaDao();
-	
-	private ImageIcon icono = new ImageIcon( getClass().getResource("/resources/images/iconoo.png"));
 	
 	public EmpresasView() {
 		iniciarTabla();
@@ -59,10 +59,10 @@ public class EmpresasView extends JFrame{
 		Estilos.aplicarTabla(tabla);
 		Estilos.aplicarBoton(boton_nueva_empresa);
 		Estilos.aplicarBoton(boton_volver);
-		Estilos.aplicarTitulo(titulo);
+		Estilos.aplicarLetra(titulo);
 		
 		
-		panel_table.setBackground(Estilos.GRIS);
+		panel_table.setBackground(Estilos.NEGRO);
 		panel_botones.setBackground(Estilos.GRIS);
 		
 		scroll.setBorder(BorderFactory.createLineBorder(Estilos.VERDE,2));
@@ -151,12 +151,12 @@ public class EmpresasView extends JFrame{
 	}
 	
 	private void iniciar() {
-		this.setTitle("SISTEMA TALLER");
+		this.setTitle(Titulos.TITULO);
 		this.setSize(Largos.WIDHT,Largos.HEIGHT);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLocationRelativeTo(null);
 		this.setResizable(false);
-		this.setIconImage(icono.getImage());
+		Recursos.aplicarIconoVentana(this, Recursos.getRutaIcono());
 		this.setVisible(true);
 	}
 	

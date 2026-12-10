@@ -2,9 +2,12 @@ package view.dialog;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.time.LocalDate;
 
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -22,6 +25,7 @@ import dao.ReparacionDao;
 import dao.VehiculoDao;
 import model.Recordatorio;
 import model.Vehiculo;
+import util.Estilos;
 import util.Mensajes;
 import view.RecordatoriosView;
 import view.VehiculosView;
@@ -37,6 +41,11 @@ public class RecordatorioDialog extends JDialog{
 	
 	private JLabel et_desc_vehiculo = new JLabel();
 	private JLabel et_fecha_actual = new JLabel();
+	private JLabel et_seleccionar = new JLabel("Seleccionar fecha a recordar: ");
+	private JLabel et_fecha_hoy = new JLabel("Fecha Hoy: " + LocalDate.now().toString());
+	private JLabel et_dia = new JLabel("Dia: ");
+	private JLabel et_mes = new JLabel("Mes: ");
+	private JLabel et_anio = new JLabel("Anio: ");
 
 	private JLabel et_descripcion = new JLabel("Descripcion:");
 	private JTextArea ta_descripcion = new JTextArea();
@@ -54,9 +63,13 @@ public class RecordatorioDialog extends JDialog{
 	private JButton bt_cancelar = new JButton("Cancelar");
 	private JButton bt_eliminar = new JButton("Eliminar");
 	
+	private JPanel panel_general = new JPanel();
 	private JPanel panel_descripcion = new JPanel();
 	private JPanel panel_fecha = new JPanel();
 	private JPanel panel_botones = new JPanel();
+	private JPanel panel_automatico = new JPanel();
+	private JPanel panel_manual = new JPanel();
+	private JPanel panel_centro = new JPanel();
 	
 	private Recordatorio recordatorio = new Recordatorio();
 	
@@ -116,46 +129,91 @@ public class RecordatorioDialog extends JDialog{
 	}
 	
 	private void iniciarPaneles() {
-		this.setLayout(new BorderLayout());
+		panel_general.setLayout(new BorderLayout());
 		
-		panel_descripcion.setLayout(new BorderLayout());
+			panel_descripcion.setLayout(new BorderLayout());
+			
+			panel_descripcion.add(et_desc_vehiculo,BorderLayout.NORTH);
+			panel_descripcion.add(et_descripcion,BorderLayout.CENTER);
+			scroll.setPreferredSize(new Dimension(0,100));
+			panel_descripcion.add(scroll,BorderLayout.SOUTH);
+			
+			panel_centro.setLayout(new BorderLayout());
+			
+				panel_fecha.setLayout(new GridLayout(2,1,15,0));
+				
+				panel_fecha.add(et_fecha_actual); //fecha actual
+				panel_fecha.add(et_seleccionar); //titulo seleccionar fecha
 
-		panel_descripcion.add(et_desc_vehiculo,BorderLayout.NORTH);
-		panel_descripcion.add(et_descripcion,BorderLayout.CENTER);
-		panel_descripcion.add(scroll,BorderLayout.SOUTH);
 		
+				panel_manual.setLayout(new GridLayout(6,2,2,2));
+				
+				panel_manual.add(et_seleccionar);
+				panel_manual.add(et_fecha_hoy);
+				
+				panel_manual.add(rb_automatica);
+				panel_manual.add(cb_periodo);
+				
+				panel_manual.add(rb_manual);
+				panel_manual.add(new JLabel());
 		
-		panel_fecha.setLayout(new GridLayout(10,2,15,5));
+				panel_manual.add(et_dia);
+				panel_manual.add(cb_dia);
 		
-		panel_fecha.add(et_fecha_actual);
-		panel_fecha.add(new JLabel());
-		panel_fecha.add(new JLabel("Seleccionar fecha a recordar: "));
-		panel_fecha.add(new JLabel());
+				panel_manual.add(et_mes);
+				panel_manual.add(cb_mes);
 		
-		panel_fecha.add(rb_automatica);
-		panel_fecha.add(cb_periodo);
-
-		panel_fecha.add(rb_manual);
-		panel_fecha.add(new JLabel());
-
-		panel_fecha.add(new JLabel("Dia:"));
-		panel_fecha.add(cb_dia);
-
-		panel_fecha.add(new JLabel("Mes:"));
-		panel_fecha.add(cb_mes);
-
-		panel_fecha.add(new JLabel("Año:"));
-		panel_fecha.add(cb_anio);
+				panel_manual.add(et_anio);
+				panel_manual.add(cb_anio);
+				
+			//panel_centro.add(panel_fecha, BorderLayout.NORTH);
+			//panel_centro.add(panel_automatico, BorderLayout.CENTER);
+			panel_centro.add(panel_manual, BorderLayout.SOUTH);
+			
+			panel_botones.add(bt_guardar);
+			panel_botones.add(bt_cancelar);
+			panel_botones.add(bt_eliminar);
 		
-		panel_botones.add(bt_guardar);
-		panel_botones.add(bt_cancelar);
-		panel_botones.add(bt_eliminar);
+		panel_general.add(panel_descripcion,BorderLayout.NORTH);
+
+		panel_general.add(panel_centro, BorderLayout.CENTER);
+
+		panel_general.add(panel_botones,BorderLayout.SOUTH);
 		
-		add(panel_descripcion,BorderLayout.NORTH);
-
-		add(panel_fecha, BorderLayout.CENTER);
-
-		add(panel_botones,BorderLayout.SOUTH);
+		this.add(panel_general);
+		iniciarEstilos();
+	}
+	
+	
+	private void iniciarEstilos() {
+		panel_general.setBackground(Estilos.GRIS);
+		panel_descripcion.setBackground(Estilos.GRIS);
+		panel_fecha.setBackground(Estilos.GRIS);
+		panel_botones.setBackground(Estilos.GRIS);
+		panel_centro.setBackground(Estilos.GRIS);
+		panel_manual.setBackground(Estilos.GRIS);
+		
+		Estilos.aplicarLetraBlanco(et_desc_vehiculo);
+		Estilos.aplicarLetra(et_descripcion);
+		Estilos.aplicarLetra(et_fecha_actual);
+		Estilos.aplicarLetra(et_seleccionar);
+		Estilos.aplicarLetra(et_fecha_hoy);
+		Estilos.aplicarLetra(et_dia);
+		Estilos.aplicarLetra(et_mes);
+		Estilos.aplicarLetra(et_anio);
+		
+		Estilos.aplicarRadioButton(rb_automatica);
+		Estilos.aplicarRadioButton(rb_manual);
+		
+		Estilos.aplicarComboBox(cb_dia);
+		Estilos.aplicarComboBox(cb_mes);
+		Estilos.aplicarComboBox(cb_anio);
+		Estilos.aplicarComboBox(cb_periodo);
+		
+		Estilos.aplicarTextArea(ta_descripcion);
+		Estilos.aplicarBoton(bt_cancelar);
+		Estilos.aplicarBoton(bt_guardar);
+		Estilos.aplicarBoton(bt_eliminar);
 	}
 	
 	private void iniciarComponentes() {
@@ -197,8 +255,11 @@ public class RecordatorioDialog extends JDialog{
 		ta_descripcion.setWrapStyleWord(true);
 		
 		et_fecha_actual.setText("Fecha Actual: " + LocalDate.now().toString());	
-		et_desc_vehiculo.setText("PATENTE: ASD");
+		
+		et_desc_vehiculo.setText("Patente: [" + vehiculo.getPatente() + "] Marca: [" + vehiculo.getMarca() + "]"
+			    + " Empesa: [" + vehiculo.getNombreEmpresa() + "]");
 	}
+	
 
 	private void iniciarEventos() {
 		rb_automatica.addActionListener(e -> {

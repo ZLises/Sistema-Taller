@@ -1,20 +1,25 @@
 package util;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.Font;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JList;
+import javax.swing.JRadioButton;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.UIManager;
 
 public class Estilos {
-	private static final Font FUENTE_LETRA =new Font("Segoe UI",Font.PLAIN,20);
+	private static final Font FUENTE_LETRA =new Font("Segoe UI",Font.BOLD,18);
 	private static final Font FUENTE_TITULO = new Font("Segoe UI",Font.BOLD,22);
 	public static final Color NEGRO = new Color(25,25,25);
 	public static final Color GRIS = new Color(40,40,40);
@@ -35,6 +40,12 @@ public class Estilos {
 		
 		label.setFont(FUENTE_LETRA);
 	}
+	public static void aplicarLetraBlanco(JLabel label) {
+		
+		label.setForeground(BLANCO);
+		
+		label.setFont(FUENTE_LETRA);
+	}
 	public static void aplicarBoton(JButton boton) {
 		
 		boton.setFocusPainted(false);
@@ -49,6 +60,13 @@ public class Estilos {
 		boton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 		
 		boton.setBorder(BorderFactory.createLineBorder(Estilos.VERDE,2));
+		
+		boton.setPreferredSize(
+		        new Dimension(
+		                180,
+		                50
+		        )
+		);
 	}
 
 	public static void aplicarTabla(JTable tabla) {
@@ -145,4 +163,111 @@ public class Estilos {
 	            )
 	    );
 	}
-}
+	public static void aplicarComboBox(
+	        JComboBox<?> comboBox) {
+
+	    comboBox.setBackground(GRIS);
+
+	    comboBox.setForeground(BLANCO);
+
+	    comboBox.setFont(FUENTE_LETRA);
+
+	    comboBox.setBorder(
+	            BorderFactory.createLineBorder(
+	                    VERDE,
+	                    1
+	            )
+	    );
+
+	    comboBox.setFocusable(false);
+
+	    comboBox.setRenderer(
+	        new DefaultListCellRenderer() {
+
+	            @Override
+	            public Component getListCellRendererComponent(
+	                    JList<?> list,
+	                    Object value,
+	                    int index,
+	                    boolean isSelected,
+	                    boolean cellHasFocus) {
+
+	                Component c =
+	                    super.getListCellRendererComponent(
+	                            list,
+	                            value,
+	                            index,
+	                            isSelected,
+	                            cellHasFocus);
+
+	                if(isSelected) {
+
+	                    c.setBackground(VERDE);
+	                    c.setForeground(NEGRO);
+
+	                } else {
+
+	                    c.setBackground(GRIS);
+	                    c.setForeground(BLANCO);
+
+	                }
+
+	                return c;
+	            }
+	        }
+	    );
+	}
+	
+	public static void aplicarTextArea(
+	        JTextArea textArea) {
+
+	    textArea.setBackground(GRIS);
+
+	    textArea.setForeground(BLANCO);
+
+	    textArea.setCaretColor(VERDE);
+
+	    textArea.setFont(FUENTE_LETRA);
+
+	    textArea.setLineWrap(true);
+
+	    textArea.setWrapStyleWord(true);
+
+	    textArea.setBorder(
+	            BorderFactory.createCompoundBorder(
+	                    BorderFactory.createLineBorder(
+	                            VERDE,
+	                            2
+	                    ),
+	                    BorderFactory.createEmptyBorder(
+	                            8,
+	                            8,
+	                            8,
+	                            8
+	                    )
+	            )
+	    );
+	}
+	public static void aplicarRadioButton(
+	        JRadioButton radioButton) {
+
+	    radioButton.setBackground(NEGRO);
+
+	    radioButton.setForeground(VERDE);
+
+	    radioButton.setFont(
+	            new Font(
+	                    "Segoe UI",
+	                    Font.BOLD,
+	                    14
+	            )
+	    );
+
+	    radioButton.setFocusPainted(false);
+
+	    radioButton.setFocusable(false);
+
+	    radioButton.setOpaque(true);
+	}
+	
+}//----

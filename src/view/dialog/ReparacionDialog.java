@@ -17,6 +17,7 @@ import dao.ReparacionDao;
 import dao.VehiculoDao;
 import model.Reparacion;
 import model.Vehiculo;
+import util.Estilos;
 import util.Mensajes;
 import view.VehiculosView;
 
@@ -35,6 +36,7 @@ public class ReparacionDialog extends JDialog{
 	private JButton bt_cancelar = new JButton("Cancelar");
 	private JButton bt_eliminar = new JButton("Eliminar");
 	
+	private JPanel panel_general = new JPanel();
 	private JPanel panel_formulario = new JPanel();
 	private JPanel panel_botones = new JPanel();
 	private JPanel panel_descripciones = new JPanel();
@@ -157,15 +159,17 @@ public class ReparacionDialog extends JDialog{
 		reparacion.setFechaReparacion(LocalDate.now());
 		
 		rdao.insertar(reparacion);
-		//aca se deberia de actualizar la tabla dentro de Vehiculos View
 		parent.cargarTablaReparacion(vehiculo);
 		Mensajes.informacion("La reparacion fue agregada exitosamente");
 		return true;
 	}
 	private void iniciarComponentes() {
 		// TODO Auto-generated method stub
-		this.setLayout(new BorderLayout());
-		et_info_vehiculo.setText(vehiculo.getPatente());
+		panel_general.setLayout(new BorderLayout());
+		
+		et_info_vehiculo.setText("Patente: [" + vehiculo.getPatente() + "] Marca: [" + vehiculo.getMarca() + "]"
+		 + " Empesa: [" + vehiculo.getNombreEmpresa() + "]");
+		
 		panel_descripciones.setLayout(new BorderLayout());
 		panel_descripciones.add(et_info_vehiculo, BorderLayout.NORTH);
 		et_fecha.setText("Fecha Reparacion: " + LocalDate.now().toString());
@@ -187,12 +191,30 @@ public class ReparacionDialog extends JDialog{
 	    panel_botones.add(bt_cancelar);
 	    panel_botones.add(bt_eliminar);
 
-	    this.setLayout(new BorderLayout());
+	  
 
-	    this.add(panel_formulario,BorderLayout.CENTER);
+	    panel_general.add(panel_formulario,BorderLayout.CENTER);
 
-	    this.add(panel_botones,BorderLayout.SOUTH);
+	    panel_general.add(panel_botones,BorderLayout.SOUTH);
 		
-		this.add(panel_descripciones, BorderLayout.NORTH);
+	    panel_general.add(panel_descripciones, BorderLayout.NORTH);
+	    this.add(panel_general);
+	    iniciarEstilos();
+	}
+	
+	private void iniciarEstilos() {
+		panel_general.setBackground(Estilos.GRIS);
+		panel_descripciones.setBackground(Estilos.GRIS);
+		panel_formulario.setBackground(Estilos.GRIS);
+		panel_botones.setBackground(Estilos.GRIS);
+		
+		Estilos.aplicarLetra(et_descripcion);
+		Estilos.aplicarLetra(et_fecha);
+		Estilos.aplicarLetraBlanco(et_info_vehiculo);
+
+		Estilos.aplicarTextArea(ta_descripcion);
+		Estilos.aplicarBoton(bt_cancelar);
+		Estilos.aplicarBoton(bt_guardar);
+		Estilos.aplicarBoton(bt_eliminar);
 	}
 }

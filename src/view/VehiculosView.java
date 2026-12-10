@@ -1,6 +1,8 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -12,17 +14,21 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import constantes.Estados;
 import constantes.Largos;
+import constantes.Titulos;
 import dao.RecordatorioDao;
 import dao.ReparacionDao;
 import dao.VehiculoDao;
 import model.Recordatorio;
 import model.Reparacion;
 import model.Vehiculo;
+import util.Estilos;
 import util.Mensajes;
+import util.Recursos;
 import view.dialog.RecordatorioDialog;
 import view.dialog.ReparacionDialog;
 import view.dialog.VehiculoDialog;
@@ -31,24 +37,43 @@ public class VehiculosView extends JFrame{
 	
 	//---panel de arriba
 	private JPanel panel_superior = new JPanel();
-	private JButton boton_buscar = new JButton("Buscar");
+	private JPanel panel_busqueda = new JPanel();
+	private JButton boton_buscar = new JButton("BUSCAR");
 	private JTextField tf_buscar = new JTextField();
-	private JLabel titulo = new JLabel("Vehiculos");
 	private JLabel etiqueta_buscar = new JLabel("Buscar Patente: ");
+	
 	//------------------
 	//panel del centro
 	private JPanel panel_centro = new JPanel();
-	private JButton boton_editar = new JButton("Editar");
-	private JLabel etiqueta_datos = new JLabel("Sin datos de vehiculo para mostrar");
+	private JPanel panel_historial = new JPanel(new GridLayout(1,1,10,10));
+	private JButton boton_editar = new JButton("EDITAR VEHICULO");
 	
 	//--- panel de abajo
 	private JPanel panel_abajo = new JPanel();
-	private JButton boton_add_reparacion = new JButton("Agregar Reparacion");
-	private JButton boton_add_recordatorio = new JButton("Agregar Recordatorio");
-	private JButton boton_nuevo_vehiculo = new JButton("Nuevo Vehiculo");
-	private JButton boton_ver_todos = new JButton("Ver Todos los Vehiculos");
-	private JButton boton_volver = new JButton("Volver");
-	private JButton boton_eliminar = new JButton("Eliminar");
+	private JPanel panel_util = new JPanel();
+	private JPanel panel_view = new JPanel();
+	
+	private JPanel panel_recordatorios = new JPanel(new BorderLayout());
+	private JPanel panel_reparaciones =new JPanel(new BorderLayout());
+	
+	private JButton boton_add_reparacion = new JButton("AGREGAR REPARACION");
+	private JButton boton_add_recordatorio = new JButton("AGREGAR RECORDATORIO");
+	private JButton boton_nuevo_vehiculo = new JButton("NUEVO VEHICULO");
+	private JButton boton_ver_todos = new JButton("VER VEHICULOS");
+	private JButton boton_volver = new JButton("SALIR");
+	private JButton boton_eliminar = new JButton("ELIMINAR VEHICULO");
+	private JLabel lb_rep = new JLabel("HISTORIAL REPARACIONES");
+	private JLabel lb_rec = new JLabel("HISTORIAL RECORDATORIOS");
+	private JLabel lb_titulo_datos = new JLabel("DATOS VEHICULO: ");
+	
+	private JPanel panel_boton = new JPanel();
+	private JPanel panel_info = new JPanel(new BorderLayout(10,10));
+	private JPanel panel_datos = new JPanel();
+	private JLabel lb_patente = new JLabel();
+	private JLabel lb_marca = new JLabel();
+	private JLabel lb_modelo = new JLabel();
+	private JLabel lb_color = new JLabel();
+	private JLabel lb_empresa = new JLabel();
 	//------------------
 
 	private VehiculoDao vdao = new VehiculoDao();
@@ -71,6 +96,8 @@ public class VehiculosView extends JFrame{
 	public VehiculosView() {
 		iniciarTablas();
 		iniciarPanel();
+		cargaLabelVacio();
+		iniciarEstilos();
 		iniciarEventos();
 		iniciar();
 	}
@@ -81,14 +108,11 @@ public class VehiculosView extends JFrame{
 		
 		iniciarTablas();
 		iniciarPanel();
+		iniciarEstilos();
 		iniciarEventos();
 		
 		tf_buscar.setText(vehiculo.getPatente());
-		etiqueta_datos.setText("PATENTE: " + vehiculo.getPatente()
-		+ " COLOR: " + vehiculo.getColor()
-		+ " EMPRESA: " + vehiculo.getNombreEmpresa()
-		+ " MARCA: " + vehiculo.getMarca()
-		+ " MODELO: " + vehiculo.getModelo());
+		cargarLabelVehiculo(vehiculo);
 		cargarTablaReparacion(vehiculo);
 		cargarTablaRecordatorios(vehiculo);
 		
@@ -129,6 +153,30 @@ public class VehiculosView extends JFrame{
 		tabla_recordatorios.getColumnModel().getColumn(0).setMaxWidth(0);
 		tabla_recordatorios.getColumnModel().getColumn(0).setWidth(0);
 		
+		tabla_reparaciones.getColumnModel().getColumn(1).setPreferredWidth(220);
+		tabla_reparaciones.getColumnModel().getColumn(2).setPreferredWidth(600);
+		
+		tabla_recordatorios.getColumnModel().getColumn(1).setPreferredWidth(220);
+		tabla_recordatorios.getColumnModel().getColumn(2).setPreferredWidth(600);
+		
+		tabla_recordatorios.setDefaultEditor(Object.class,null);
+		tabla_reparaciones.setDefaultEditor(Object.class,null);
+		
+	}
+	
+	private void cargarLabelVehiculo(Vehiculo vehiculo) {
+		 lb_patente.setText("Patente: " + "[" +  vehiculo.getPatente() + "]");
+		 lb_marca.setText("Marca: " + vehiculo.getMarca());
+		 lb_modelo.setText("Modelo: " + vehiculo.getModelo());
+		 lb_color.setText("Color: " + vehiculo.getColor());
+		 lb_empresa.setText("Empresa: " + vehiculo.getNombreEmpresa());
+	}
+	private void cargaLabelVacio() {
+		lb_patente.setText("Patente: [---]");
+		lb_marca.setText("Marca: ---");
+		lb_modelo.setText("Modelo: ---");
+		lb_color.setText("Color: ---" );
+		lb_empresa.setText("Empresa: ---");
 	}
 	
 	public void cargarVehiculo(Vehiculo vehiculo) {
@@ -139,11 +187,7 @@ public class VehiculosView extends JFrame{
 		}
 		  
 		  tf_buscar.setText("");
-		  etiqueta_datos.setText("PATENTE: " + vehiculo.getPatente()
-					+ " COLOR: " + vehiculo.getColor()
-					+ " EMPRESA: " + vehiculo.getNombreEmpresa()
-					+ " MARCA: " + vehiculo.getMarca()
-					+ " MODELO: " + vehiculo.getModelo());
+		  cargarLabelVehiculo(vehiculo);
 		  this.vehiculo_seleccionado = vehiculo;
 	}
 	
@@ -152,8 +196,10 @@ public class VehiculosView extends JFrame{
 	        buscarVehiculo();
 		});
 		boton_editar.addActionListener(e -> {
-			if(vehiculo_seleccionado == null || vehiculo_seleccionado.getIdEstado() == Estados.INACTIVO) return;
-			System.out.println("EMPRESA: " + vehiculo_seleccionado.getNombreEmpresa());
+			if(vehiculo_seleccionado == null || vehiculo_seleccionado.getIdEstado() == Estados.INACTIVO) {
+				Mensajes.error("No hay vehiculo seleccionado");
+				return;
+			}
 			new VehiculoDialog(this,vehiculo_seleccionado);
 		});
 		
@@ -239,10 +285,11 @@ public class VehiculosView extends JFrame{
 			return;
 		}
 		vdao.darDeBaja(vehiculo_seleccionado.getIdVehiculo());
+		
 		tf_buscar.setText("");
 		Mensajes.informacion("El vehiculo " + vehiculo_seleccionado.getPatente() + " fue eliminado");
 		vehiculo_seleccionado = null;
-		etiqueta_datos.setText("Sin datos de vehiculo para mostrar");
+		cargaLabelVacio();
 		limpiarTablas();
 	}
 	
@@ -256,65 +303,172 @@ public class VehiculosView extends JFrame{
 		if(vehiculo_seleccionado == null) {
 			limpiarTablas();
 			Mensajes.error("No se encontro la patente");
-			etiqueta_datos.setText("Sin datos de vehiculo para mostrar");
+			cargaLabelVacio();
 			return;
 		}
 		if(vehiculo_seleccionado.getIdEstado() == Estados.INACTIVO) {
 			limpiarTablas();
 			Mensajes.error("Esta patente fue borrada anteriormente");
-			etiqueta_datos.setText("Sin datos de vehiculo para mostrar");
+			cargaLabelVacio();
 			return;
 		}
-		etiqueta_datos.setText("PATENTE: " + vehiculo_seleccionado.getPatente()
-		+ " COLOR: " + vehiculo_seleccionado.getColor()
-		+ " EMPRESA: " + vehiculo_seleccionado.getNombreEmpresa()
-		+ " MARCA: " + vehiculo_seleccionado.getMarca()
-		+ " MODELO: " + vehiculo_seleccionado.getModelo());
+		cargarLabelVehiculo(vehiculo_seleccionado);
 		cargarTablaReparacion(vehiculo_seleccionado);
 		cargarTablaRecordatorios(vehiculo_seleccionado);
 	}
-	
+
 	private void iniciarPanel() {
-		this.setLayout(new BorderLayout());
-		panel_superior.setLayout(new GridLayout(2, 3, 10, 10));
-		panel_superior.add(titulo);
-		panel_superior.add(etiqueta_buscar);
-		panel_superior.add(tf_buscar);
-		panel_superior.add(boton_buscar);
+
+	    this.setLayout(new BorderLayout());
+
+	    // =======================
+	    // SUPERIOR
+	    // =======================
+
+	    panel_superior.setLayout(new BorderLayout());
+
+		    panel_busqueda.setLayout(new FlowLayout(FlowLayout.CENTER,10,10));
+	
+		    tf_buscar.setColumns(25);
+	
+		    panel_busqueda.add(etiqueta_buscar);
+		    panel_busqueda.add(tf_buscar);  
+		    panel_busqueda.add(boton_buscar);
+
+
+	    panel_superior.add(panel_busqueda,BorderLayout.CENTER);
+
+	    // =======================
+	    // DATOS VEHICULO
+	    // =======================
+
+			    panel_datos.setLayout(new GridLayout(6,1,5,5));
+		
+			    panel_datos.add(lb_titulo_datos);
+			    panel_datos.add(lb_patente);
+			    panel_datos.add(lb_marca);
+			    panel_datos.add(lb_modelo);
+			    panel_datos.add(lb_color);
+			    panel_datos.add(lb_empresa);
+	
+		    panel_info.add(panel_datos,BorderLayout.CENTER);
+	
+			    panel_boton.setLayout(new FlowLayout(FlowLayout.LEFT,0,15));
+			    panel_boton.add(boton_editar);
+		    
+		    panel_info.add(panel_boton,BorderLayout.SOUTH);
+
+	    // =======================
+	    // REPARACIONES
+	    // =======================
+
+		    panel_reparaciones.add(lb_rep,BorderLayout.NORTH);
+	
+		    panel_reparaciones.add(scroll_reparaciones,BorderLayout.CENTER);
+
+	    // =======================
+	    // RECORDATORIOS
+	    // =======================
+
+		    panel_recordatorios.add(lb_rec,BorderLayout.NORTH);
+	
+		    panel_recordatorios.add(scroll_recordatorios,BorderLayout.CENTER);
+
+	    // =======================
+	    // CENTRO
+	    // =======================
+
+	    panel_centro.setLayout(new BorderLayout(10,10));
+
+		    panel_historial.add(panel_reparaciones);
+	
+		    panel_historial.add(panel_recordatorios);
+
+	    panel_centro.add(panel_info,BorderLayout.NORTH);
+
+	    panel_centro.add(panel_historial,BorderLayout.CENTER);
+
+	    // =======================
+	    // BOTONES
+	    // =======================
+
+	    panel_abajo.setLayout(new GridLayout(1,2,10,10));
+	    
+	     
+		    panel_util.setLayout(new FlowLayout(FlowLayout.LEFT,5,5));
+		    panel_util.add(boton_add_reparacion);
+		    panel_util.add(boton_add_recordatorio);
+		    panel_util.add(boton_eliminar);
+		    
+	
+		     
+		    panel_view.setLayout(new FlowLayout(FlowLayout.RIGHT,5,5));
+		    panel_view.add(boton_nuevo_vehiculo);
+		    panel_view.add(boton_ver_todos);
+		    panel_view.add(boton_volver);
+
+	    panel_abajo.add(panel_util);
+	    panel_abajo.add(panel_view);
+
+
+	    // =======================
+	    // FRAME
+	    // =======================
+
+	    this.add(panel_superior,BorderLayout.NORTH);
+
+	    this.add(panel_centro,BorderLayout.CENTER);
+
+	    this.add(panel_abajo,BorderLayout.SOUTH);
+	}
+	private void iniciarEstilos() {
+		panel_superior.setBackground(Estilos.NEGRO);
+		panel_centro.setBackground(Estilos.NEGRO);
+		panel_abajo.setBackground(Estilos.NEGRO);
+		panel_util.setBackground(Estilos.NEGRO);
+		panel_view.setBackground(Estilos.NEGRO);
+		panel_historial.setBackground(Estilos.NEGRO);
+		panel_recordatorios.setBackground(Estilos.NEGRO);
+		panel_reparaciones.setBackground(Estilos.NEGRO);
+		panel_datos.setBackground(Estilos.GRIS);
+		panel_info.setBackground(Estilos.GRIS);
+		panel_busqueda.setBackground(Estilos.NEGRO);
+		panel_boton.setBackground(Estilos.GRIS);
+		
+		Estilos.aplicarBoton(boton_add_recordatorio);
+		Estilos.aplicarBoton(boton_add_reparacion);
+		Estilos.aplicarBoton(boton_nuevo_vehiculo);
+		Estilos.aplicarBoton(boton_ver_todos);
+		Estilos.aplicarBoton(boton_volver);
+		Estilos.aplicarBoton(boton_eliminar);
+		Estilos.aplicarBoton(boton_editar);
+		Estilos.aplicarBoton(boton_buscar);
+		
+		Estilos.aplicarLetra(etiqueta_buscar);
+		Estilos.aplicarLetra(lb_titulo_datos);
+		Estilos.aplicarLetraBlanco(lb_patente);
+		Estilos.aplicarLetraBlanco(lb_marca);
+		Estilos.aplicarLetraBlanco(lb_modelo);
+		Estilos.aplicarLetraBlanco(lb_color);
+		Estilos.aplicarLetraBlanco(lb_empresa);
+		Estilos.aplicarLetra(lb_rep);
+		Estilos.aplicarLetra(lb_rec);
 		
 		
-		panel_centro.setLayout(new GridLayout(4, 1, 10, 10));
-		panel_centro.add(etiqueta_datos);
-		tabla_reparaciones.setDefaultEditor(Object.class, null);
-		tabla_reparaciones.getTableHeader().setReorderingAllowed(false);
-		tabla_recordatorios.setDefaultEditor(Object.class, null);
-		tabla_recordatorios.getTableHeader().setReorderingAllowed(false);
-		panel_centro.add(scroll_reparaciones);
-		panel_centro.add(scroll_recordatorios);
-		panel_centro.add(boton_editar);
+		Estilos.aplicarTabla(tabla_recordatorios);
+		Estilos.aplicarTabla(tabla_reparaciones);
 		
-		panel_abajo.setLayout(new GridLayout(2,3,10,10));
-		
-		panel_abajo.add(boton_add_recordatorio);
-		panel_abajo.add(boton_add_reparacion);
-		panel_abajo.add(boton_eliminar);
-		
-		panel_abajo.add(boton_ver_todos);
-		panel_abajo.add(boton_volver);
-		panel_abajo.add(boton_nuevo_vehiculo);
-		
-		this.add(panel_superior, BorderLayout.NORTH);
-		this.add(panel_centro, BorderLayout.CENTER);
-		this.add(panel_abajo,BorderLayout.SOUTH);
+		Estilos.aplicarTextField(tf_buscar);
 	}
 	
+	
 	private void iniciar() {
-		this.setTitle("SISTEMA TALLER");
-		//this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setTitle(Titulos.TITULO);
 		this.setSize(Largos.WIDHT,Largos.HEIGHT);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLocationRelativeTo(null);
 		this.setResizable(false);
+		Recursos.aplicarIconoVentana(this, Recursos.getRutaIcono());
 		this.setVisible(true);
 	}
 	
@@ -322,5 +476,6 @@ public class VehiculosView extends JFrame{
 		modelo_reparaciones.setRowCount(0);
 		modelo_recordatorios.setRowCount(0);
 	}
+	
 	
 }

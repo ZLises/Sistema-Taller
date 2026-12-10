@@ -1,11 +1,14 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -13,13 +16,17 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import constantes.Largos;
+import constantes.Titulos;
 import dao.EmpresaDao;
 import dao.RecordatorioDao;
 import model.Empresa;
 import model.Recordatorio;
+import util.Estilos;
+import util.Recursos;
 import view.dialog.RecordatoriosEditDialog;
 
 public class RecordatoriosView extends JFrame{
@@ -28,9 +35,8 @@ public class RecordatoriosView extends JFrame{
 	private EmpresaDao edao = new EmpresaDao();
 	
 	private JLabel titulo = new JLabel("Recordatorios");
-	
-	private JPanel panel_busqueda = new JPanel();
-	private JPanel panel_detalles = new JPanel();
+	private JLabel et_empresas = new JLabel("Empresas: ");
+	private JLabel et_periodo = new JLabel("Periodo: ");
 	
 	private DefaultTableModel modelo_recordatorios = new DefaultTableModel();
 	private JTable tabla_recordatorios = new JTable(modelo_recordatorios);
@@ -39,10 +45,18 @@ public class RecordatoriosView extends JFrame{
 	private JComboBox<Empresa> cb_empresas = new JComboBox<>();
 	private JComboBox<String> cb_tiempo = new JComboBox<>();
 	
-	private JButton bt_buscar = new JButton("Buscar");
-	private JButton bt_salir = new JButton("Volver");
+	private JButton bt_buscar = new JButton("BUSCAR");
+	private JButton bt_salir = new JButton("SALIR");
 	
 
+	private JPanel panelSuperior;
+	private JPanel panelFiltros;
+	private JPanel panelTabla;
+	private JPanel panelBotones;
+	private JPanel panelGeneral = new JPanel();
+	
+	
+	
 	public RecordatoriosView() {
 		iniciarTabla();
 		iniciarComboBox();
@@ -79,6 +93,9 @@ public class RecordatoriosView extends JFrame{
 		tabla_recordatorios.getColumnModel().getColumn(0).setMinWidth(0);
 		tabla_recordatorios.getColumnModel().getColumn(0).setMaxWidth(0);
 		tabla_recordatorios.getColumnModel().getColumn(0).setWidth(0);
+		
+		tabla_recordatorios.setDefaultEditor(Object.class, null);
+		tabla_recordatorios.getTableHeader().setReorderingAllowed(false);
 	}
 
 	public void limpiarComboBox() {
@@ -171,31 +188,157 @@ public class RecordatoriosView extends JFrame{
 	}
 
 	private void iniciarComponentes() {
-		this.setLayout(new BorderLayout());
-		
-		panel_busqueda.add(cb_empresas);
-		panel_busqueda.add(cb_tiempo);
-		panel_busqueda.add(bt_buscar);
 
+		panelGeneral.setLayout(new BorderLayout(15,15));
+
+	    // ==================
+	    // FILTROS
+	    // ==================
+
+	     panelSuperior =
+	            new JPanel(
+	                    new BorderLayout()
+	            );
+
+	    titulo.setHorizontalAlignment(
+	            SwingConstants.CENTER
+	    );
+
+	     panelFiltros =
+	            new JPanel(
+	                    new FlowLayout(
+	                            FlowLayout.CENTER,
+	                            15,
+	                            10
+	                    )
+	            );
+
+	    panelFiltros.add(
+	    		et_empresas
+	    );
+
+	    panelFiltros.add(
+	            cb_empresas
+	    );
+
+	    panelFiltros.add(
+	    		et_periodo
+	    );
+
+	    panelFiltros.add(
+	            cb_tiempo
+	    );
+
+	    panelFiltros.add(
+	            bt_buscar
+	    );
+
+	    panelSuperior.add(
+	            titulo,
+	            BorderLayout.NORTH
+	    );
+
+	    panelSuperior.add(
+	            panelFiltros,
+	            BorderLayout.CENTER
+	    );
+
+	    // ==================
+	    // TABLA
+	    // ==================
+
+	    tabla_recordatorios.setDefaultEditor(
+	            Object.class,
+	            null
+	    );
+
+	    tabla_recordatorios
+	            .getTableHeader()
+	            .setReorderingAllowed(false);
+
+	     panelTabla =
+	            new JPanel(
+	                    new BorderLayout()
+	            );
+
+	    panelTabla.add(
+	            scroll_recordatorios,
+	            BorderLayout.CENTER
+	    );
+
+	    // ==================
+	    // BOTONES
+	    // ==================
+
+	     panelBotones =
+	            new JPanel(
+	                    new FlowLayout(
+	                            FlowLayout.CENTER,
+	                            20,
+	                            10
+	                    )
+	            );
+
+	    bt_salir.setPreferredSize(
+	            new Dimension(
+	                    180,
+	                    45
+	            )
+	    );
+
+	    panelBotones.add(
+	            bt_salir
+	    );
+
+	    // ==================
+	    // FRAME
+	    // ==================
+
+	    panelGeneral.add(
+	            panelSuperior,
+	            BorderLayout.NORTH
+	    );
+
+	    panelGeneral.add(
+	            panelTabla,
+	            BorderLayout.CENTER
+	    );
+
+	    panelGeneral.add(
+	            panelBotones,
+	            BorderLayout.SOUTH
+	    );
+	    this.add(panelGeneral);
+	    iniciarEstilos();
+	}
+	
+	private void iniciarEstilos() {
+		panelBotones.setBackground(Estilos.GRIS);
+		panelGeneral.setBackground(Estilos.NEGRO);
+		panelFiltros.setBackground(Estilos.GRIS);
+		panelTabla.setBackground(Estilos.GRIS);
+		panelSuperior.setBackground(Estilos.NEGRO);
 		
-		tabla_recordatorios.setDefaultEditor(Object.class, null);
-		tabla_recordatorios.getTableHeader().setReorderingAllowed(false);
+		Estilos.aplicarLetra(titulo);
+		Estilos.aplicarLetra(et_empresas);
+		Estilos.aplicarLetra(et_periodo);
 		
-		panel_detalles.setLayout(new BorderLayout());
-		panel_detalles.add(scroll_recordatorios, BorderLayout.CENTER);
-		panel_detalles.add(bt_salir, BorderLayout.SOUTH);
+		Estilos.aplicarComboBox(cb_empresas);
+		Estilos.aplicarComboBox(cb_tiempo);
+		Estilos.aplicarTabla(tabla_recordatorios);
+		Estilos.aplicarBoton(bt_buscar);
+		Estilos.aplicarBoton(bt_salir);
 		
-		this.add(panel_busqueda,BorderLayout.NORTH);
-		this.add(panel_detalles,BorderLayout.SOUTH);
+		scroll_recordatorios.setBorder(BorderFactory.createLineBorder(Estilos.VERDE,2));
 	}
 	
 	private void iniciar() {
-		this.setTitle("SISTEMA TALLER");
-		//this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setTitle(Titulos.TITULO);
 		this.setSize(Largos.WIDHT,Largos.HEIGHT);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLocationRelativeTo(null);
 		this.setResizable(false);
+		Recursos.aplicarIconoVentana(this, Recursos.getRutaIcono());
 		this.setVisible(true);
 	}
 }

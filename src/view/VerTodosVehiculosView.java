@@ -1,11 +1,14 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.util.List;
 
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -13,23 +16,30 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import constantes.Largos;
+import constantes.Titulos;
 import dao.EmpresaDao;
 import dao.VehiculoDao;
 import model.Empresa;
 import model.Vehiculo;
+import util.Estilos;
 
 public class VerTodosVehiculosView extends JFrame{
 	
 	private VehiculoDao vdao = new VehiculoDao();
 	private EmpresaDao edao = new EmpresaDao();
 	
-	private JLabel titulo = new JLabel("Todos los vehiculos");
+	private JLabel titulo = new JLabel("VEHICULOS");
+	private JLabel et_empresa = new JLabel("Empresa: ");
 	
-	private JPanel panel_busqueda = new JPanel();
-	private JPanel panel_detalles = new JPanel();
+	private JPanel panelGeneral = new JPanel();
+	private JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER,20,10));
+	private JPanel panelSuperior = new JPanel(new BorderLayout());	
+	private JPanel panelFiltro = new JPanel(new FlowLayout(FlowLayout.CENTER,15,10));
+	private JPanel panelTabla = new JPanel(new BorderLayout());
 	
 	private DefaultTableModel modelo_vehiculos = new DefaultTableModel();
 	private JTable tabla_vehiculos = new JTable(modelo_vehiculos);
@@ -37,8 +47,8 @@ public class VerTodosVehiculosView extends JFrame{
 	
 	private JComboBox<Empresa> cb_empresas = new JComboBox<>();
 	
-	private JButton bt_buscar = new JButton("Buscar");
-	private JButton bt_salir = new JButton("Volver");
+	private JButton bt_buscar = new JButton("BUSCAR");
+	private JButton bt_salir = new JButton("SALIR");
 	
 
 	public VerTodosVehiculosView() {
@@ -135,27 +145,116 @@ public class VerTodosVehiculosView extends JFrame{
 	}
 
 	private void iniciarComponentes() {
-		this.setLayout(new BorderLayout());
-		
-		panel_busqueda.add(titulo);
-		panel_busqueda.add(cb_empresas);
-		panel_busqueda.add(bt_buscar);
 
+		panelGeneral.setLayout(new BorderLayout(15,15));
+
+	    // ==================
+	    // SUPERIOR
+	    // ==================
+
+	   
+	    titulo.setHorizontalAlignment(
+	            SwingConstants.CENTER
+	    );
+
+	    
+
+	    panelFiltro.add(
+	    		et_empresa
+	    );
+
+	    panelFiltro.add(cb_empresas);
+
+	    panelFiltro.add(bt_buscar);
+
+	    panelSuperior.add(
+	            titulo,
+	            BorderLayout.NORTH
+	    );
+
+	    panelSuperior.add(
+	            panelFiltro,
+	            BorderLayout.CENTER
+	    );
+
+	    // ==================
+	    // TABLA
+	    // ==================
+
+	    tabla_vehiculos.setDefaultEditor(
+	            Object.class,
+	            null
+	    );
+
+	    tabla_vehiculos.getTableHeader()
+	            .setReorderingAllowed(false);
+
+
+	    panelTabla.add(
+	            scroll,
+	            BorderLayout.CENTER
+	    );
+
+	    // ==================
+	    // BOTONES
+	    // ==================
+
+	    
+
+	    bt_salir.setPreferredSize(
+	            new Dimension(
+	                    180,
+	                    45
+	            )
+	    );
+
+	    panelBotones.add(
+	            bt_salir
+	    );
+
+	    // ==================
+	    // FRAME
+	    // ==================
+
+	    panelGeneral.add(
+	            panelSuperior,
+	            BorderLayout.NORTH
+	    );
+
+	    panelGeneral.add(
+	            panelTabla,
+	            BorderLayout.CENTER
+	    );
+
+	    panelGeneral.add(
+	            panelBotones,
+	            BorderLayout.SOUTH
+	    );
+	    this.add(panelGeneral);
+	    iniciarEstilos();
+	}
+
+	private void iniciarEstilos() {
+		panelSuperior.setBackground(Estilos.NEGRO);
+		panelBotones.setBackground(Estilos.GRIS);
+		panelFiltro.setBackground(Estilos.GRIS);
+		panelTabla.setBackground(Estilos.GRIS);
+		panelGeneral.setBackground(Estilos.NEGRO);
 		
-		tabla_vehiculos.setDefaultEditor(Object.class, null);
-		tabla_vehiculos.getTableHeader().setReorderingAllowed(false);
+		Estilos.aplicarLetra(titulo);
+		Estilos.aplicarLetra(et_empresa);
 		
-		panel_detalles.setLayout(new BorderLayout());
-		panel_detalles.add(scroll, BorderLayout.CENTER);
-		panel_detalles.add(bt_salir, BorderLayout.SOUTH);
+		Estilos.aplicarComboBox(cb_empresas);
 		
-		this.add(panel_busqueda,BorderLayout.NORTH);
-		this.add(panel_detalles,BorderLayout.SOUTH);
+		Estilos.aplicarTabla(tabla_vehiculos);
+		Estilos.aplicarBoton(bt_buscar);
+		Estilos.aplicarBoton(bt_salir);
+		
+		scroll.setBorder(BorderFactory.createLineBorder(Estilos.VERDE,2));
 	}
 	
 	private void iniciar() {
-		this.setTitle("SISTEMA TALLER");
-		//this.setExtendedState(JFrame.MAXIMIZED_BOTH);
+		this.setTitle(Titulos.TITULO);
 		this.setSize(Largos.WIDHT,Largos.HEIGHT);
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.setLocationRelativeTo(null);

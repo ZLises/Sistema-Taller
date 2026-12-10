@@ -13,7 +13,7 @@ import model.Reparacion;
 public class ReparacionDao {
 
 	private static final String INSERTAR = "INSERT INTO Reparacion(idVehiculo,fechaReparacion,descripcion,idEstado) VALUES (?,?,?,?)";
-	private static final String SELECT = "Select * from Reparacion r inner join Vehiculo v on r.idVehiculo == v.idVehiculo where v.idVehiculo == ? and r.idEstado == 1";
+	private static final String SELECT = "Select * from Reparacion r inner join Vehiculo v on r.idVehiculo == v.idVehiculo where v.idVehiculo == ? and r.idEstado == 1 order by r.idReparacion desc";
 	private static final String SELECT_TODAS = "Select * from Reparacion r inner join Vehiculo v on r.idVehiculo == v.idVehiculo where r.idEstado == 1";
 	private static final String BAJA = "Update Reparacion set idEstado = ? where idReparacion == ?";
 	private static final String SELECT_1 = "Select * from Reparacion r inner join Vehiculo v on r.idVehiculo == v.idVehiculo where r.idReparacion == ? and r.idEstado == 1";
